@@ -53,6 +53,12 @@
   .brand .logo{width:44px;height:44px;border-radius:13px;background:var(--coral);display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:15px;letter-spacing:.5px;flex:none}
   .brand h1{margin:0;font-size:20px;font-weight:900;letter-spacing:.5px}
   .brand p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  /* 🧁 童話版畫風（v26）：左上角的切換按鈕；body.cute 時整個介面換成粉色系 */
+  .style-pill{margin-left:2px;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;background:#FFE1EC;color:#B23A6A;white-space:nowrap;flex:none}
+  .style-pill:hover{background:#FFD0E1}
+  .style-pill:focus-visible{outline:3px solid rgba(240,122,159,.5);outline-offset:2px}
+  body.cute{--bg:#F3E8F7;--panel:rgba(255,250,252,.96);--panel-soft:#FFF5FA;--panel-tint:#FFEAF2;--line:#F6D3E2;--coral:#F07A9F;--coral-dark:#D45C84;--coral-soft:#FFE1EC;--sage:#6CB84E;--sage-soft:#E8F7DF;--yellow-soft:#FFF3D1;--shadow:0 12px 32px rgba(170,90,140,.16);--r:24px}
+  body.cute .style-pill{background:#E4EEFF;color:#3D5A99}
   .modes{display:flex;gap:4px;padding:5px;flex-wrap:wrap;justify-content:flex-end;backdrop-filter:blur(10px)}
   .seg{border:0;background:transparent;padding:9px 14px;border-radius:13px;color:var(--text-2);font-weight:700;font-size:14px;white-space:nowrap}
   .seg.active{background:var(--ink);color:#FFFDFA}
@@ -668,6 +674,7 @@
       <h1>筆電產線 3D 模擬器</h1>
       <p>一台筆電從研發、生產、出國到顧客手上，再回來整新的旅程</p>
     </div>
+    <button id="btnStyle" class="style-pill" title="切換畫風：原本的樣子／可愛的童話版（記在這台裝置）">🧁 童話版</button>
   </div>
   <!-- 每個按鈕有兩種文字：.lg 電腦版的完整名稱、.sh 手機版的短名稱（圖示在上、字在下）
        分成三組（v21）：怎麼看（模式）｜去哪裡（地點）｜工具；螢幕不夠寬時，四座島收進「🏝️ 去哪座島」 -->
@@ -796,6 +803,7 @@
     <ul>
       <li><b>🔄 一台筆電的一生（主線導覽）</b>：第一次來，先看這個！Yuno老師帶你 14 步、大約 2 分半繞完所有島：研發 → 模具 → 工廠 → 報關 → 海外市場 → 住宅小鎮 → 退貨搭船回台灣 → 退貨整新 → 回到研發、模具改善。按首頁的「▶ 2 分半看懂全貌」，或點全景上島的號碼就能開始；可以自動播放，每一步都有按鈕去那座島的詳細導覽。</li>
       <li><b>🎥 錄影模式、🔗 分享這一步</b>：想錄影片介紹這個模擬器？在主線導覽的說明卡按「🎥 錄影模式」：上面的按鈕、名單、說明卡都會藏起來，只留 3D 畫面、Yuno老師、對話泡泡和上方一條小字幕，並從這一步開始自動播放，播完會顯示網站網址；按 <kbd>Esc</kbd> 或點右上角（✕ 平常看不到，才不會被錄進影片）回到原來的畫面。也可以直接打開網址，後面加上 <code>#life=1&amp;auto&amp;rec</code>（從第 1 步開始錄）。按「🔗 分享這一步」會做出這一步的連結（例如 <code>#life=5</code> 就是第 5 步），能用系統分享的裝置（例如手機）會跳出分享選單，不行的話就複製到剪貼簿，貼到 LINE、FB 就好。</li>
+      <li><b>🧁 童話版畫風</b>：想要可愛一點的畫面？按左上角的「🧁 童話版」，或在首頁選單最下面選「換成童話版畫風」：陽光改成卡通的三階明暗（暗的那面偏紫、亮的那面偏暖）、粉彩天空、亮一點的海、棉花糖一樣的樹和櫻花樹、樹冠會隨風輕輕搖，畫面最上和最下微微模糊（像在看桌上的小模型）。所有功能（導覽、人員一日、闖關、寶箱）都一樣能用。選擇會記在這台裝置，按「🏭 原本畫風」就換回來；網址加 <code>?style=cute</code> 也能直接打開童話版。</li>
       <li><b>🗺️ 首頁／全景</b>：一打開是乾淨的園區全景，七個地方都看得到；彩色箭頭是一台筆電走的路線，點島上的號碼跳到主線導覽那一步。在下拉選單選一種體驗或一個地方，按「出發」；隨時按上方的「🗺️ 全景」回到這裡。上方的按鈕分成三組：怎麼看（導覽、參觀、人員一日、闖關）｜去哪裡（全景和六座島；螢幕不夠寬時收在「🏝️ 去哪座島」裡）｜寶箱和說明。</li>
       <li><b>🎬 導覽模式</b>：鏡頭自動跟著「示範機」（頭上有黃色箭頭）走完工廠全程，右邊的卡片會解說每一站。</li>
       <li><b>🧭 自由參觀</b>：滑鼠<b>左鍵拖曳</b>旋轉、<b>右鍵拖曳</b>平移、<b>滾輪</b>縮放（手機：<b>單指拖曳</b>旋轉、<b>雙指</b>縮放與平移）；<b>點任一台機器或島上的設備、建築</b>就會飛過去並顯示說明；清單上方有工廠、報關、NPI、模具、海外、退貨、小鎮七個分頁。</li>
@@ -895,6 +903,12 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';   // 以下是童話版畫風的後製（v26）：移軸、繪本配色
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { HorizontalTiltShiftShader } from 'three/addons/shaders/HorizontalTiltShiftShader.js';
+import { VerticalTiltShiftShader } from 'three/addons/shaders/VerticalTiltShiftShader.js';
 
 /* =====================================================================
  * 1. 產線資料：區域與站點
@@ -1233,6 +1247,37 @@ const TRACES = (() => {
 /* =====================================================================
  * 6. 3D 引擎初始化
  * =================================================================== */
+// ---- 🧁 童話版畫風（v26）：網址 ?style=cute／?style=normal，或左上角按鈕、首頁選單切換（記在這台裝置的 localStorage nbStyle）----
+//   打開時：①所有材質的陽光改成三階卡通明暗（暗面偏紫、亮面偏暖）②粉彩天空、亮一點的海 ③草地鮮綠、棉花糖樹冠＋櫻花樹、樹冠隨風搖
+//   ④移軸（上下微微模糊）＋繪本配色 ⑤粉色介面。關掉時完全走原本的程式，原本的畫面不受影響。
+//   童話版不用環境光貼圖（卡通光影用不到反光），所以也不會觸發 AMD 內建顯示卡的重置問題（見下面的顯示卡保護）
+const STYLE = (() => {
+  const q = new URLSearchParams(location.search).get('style');
+  let saved = null;
+  try { if (q === 'cute' || q === 'normal') localStorage.setItem('nbStyle', q); saved = localStorage.getItem('nbStyle'); } catch { /* 無痕模式存不了：只看網址 */ }
+  return { cute: (q || saved) === 'cute' };
+})();
+function switchStyle() {                         // 換畫風：網址帶著新的畫風重新載入（目前看的 #第幾步 也一起帶著）
+  const u = new URL(location.href); u.searchParams.set('style', STYLE.cute ? 'normal' : 'cute'); location.href = u.href;
+}
+if (STYLE.cute) {
+  document.body.classList.add('cute');
+  // 卡通光影：把 three.js 計算陽光的那一行（亮度＝法線和陽光的夾角，平滑變化）換成三階顏色：背光偏紫、側光淡紫、迎光偏暖
+  const before = THREE.ShaderChunk.lights_physical_pars_fragment;
+  THREE.ShaderChunk.lights_physical_pars_fragment = before.replace(
+    'float dotNL = saturate( dot( geometryNormal, directLight.direction ) );\n\tvec3 irradiance = dotNL * directLight.color;',
+    `float dotNLr = dot( geometryNormal, directLight.direction );
+	float dotNL = saturate( dotNLr );
+	float tc = dotNLr * 0.5 + 0.5, tw = max( fwidth( tc ), 1e-4 );
+	vec3 toonRamp = mix( vec3( 0.24, 0.2, 0.42 ), vec3( 0.64, 0.58, 0.78 ), smoothstep( 0.5 - tw, 0.5 + tw, tc ) );
+	toonRamp = mix( toonRamp, vec3( 1.0, 0.95, 0.86 ), smoothstep( 0.74 - tw, 0.74 + tw, tc ) );
+	vec3 irradiance = toonRamp * directLight.color;`);
+  // 高光還是用原本的平滑亮度（不然側面的高光會變太強，物體邊緣出現一圈小白點），並且弱一點
+  THREE.ShaderChunk.lights_physical_pars_fragment = THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+    'reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;',
+    'reflectedLight.directSpecular += dotNL * directLight.color * specularBRDF * material.multiScatteringCompensation * 0.6;');
+  if (!THREE.ShaderChunk.lights_physical_pars_fragment.includes('toonRamp') || !THREE.ShaderChunk.lights_physical_pars_fragment.includes('* 0.6;')) console.warn('童話版：找不到要替換的陽光計算（three.js 版本變了？）');
+}
 const container = document.getElementById('scene');
 const renderer = (() => {                      // 瀏覽器開不了 3D（WebGL 被關掉、顯示卡被封鎖）時，載入畫面改成說明，不要一直轉圈（v24）
   try { return new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true }); }
@@ -1253,7 +1298,7 @@ const GFX = (() => {
   const q = new URLSearchParams(location.search).get('gfx');
   let remembered = false;
   try { if (q === 'full') localStorage.removeItem('nbGfxSafe'); else remembered = localStorage.getItem('nbGfxSafe') === '1'; } catch { /* 無痕模式存不了，靠網址參數 */ }
-  return { safe: q === 'safe' || (q !== 'full' && remembered), hemi: 0, amb: 5 };   // hemi、amb：相容模式補光（環境光強度每 1，半球光、白色環境光各多幾）；用軟體顯示卡和完整畫質比過平均亮度（v24）
+  return { safe: STYLE.cute || q === 'safe' || (q !== 'full' && remembered), hemi: 0, amb: 5 };   // 童話版也不用環境光貼圖（v26）   // hemi、amb：相容模式補光（環境光強度每 1，半球光、白色環境光各多幾）；用軟體顯示卡和完整畫質比過平均亮度（v24）
 })();
 function gfxNote(text, reload) {              // 畫面中間的提示（3D 畫面掉了的時候用）
   const d = document.createElement('div'); d.id = 'gfxNote'; d.className = 'card';
@@ -1298,6 +1343,35 @@ sun.shadow.normalBias = 0.025;
 sun.shadow.radius = 3;                         // r186 的 PCF 陰影用 radius 控制柔和度
 sun.target.position.set(6, 0, 0);
 scene.add(sun, sun.target);
+// ---- 童話版的後製（v26）：移軸（畫面最上、最下微微模糊，像桌上的小模型）→ 繪本配色（暗處偏紫藍、亮處偏暖）----
+let COMPOSER = null, TILT = null;
+if (STYLE.cute) {
+  COMPOSER = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 }));   // samples：後製也要反鋸齒（邊緣才不會一格一格）
+  COMPOSER.addPass(new RenderPass(scene, camera));
+  // 柔光（UnrealBloomPass）試過：島上的白色名牌、標示牌都會一起發光變糊，模擬器的字很多，所以不用
+  TILT = [new ShaderPass(HorizontalTiltShiftShader), new ShaderPass(VerticalTiltShiftShader)];
+  TILT[0].uniforms.r.value = TILT[1].uniforms.r.value = 0.5;
+  COMPOSER.addPass(TILT[0]); COMPOSER.addPass(TILT[1]);
+  COMPOSER.addPass(new ShaderPass({
+    uniforms: { tDiffuse: { value: null } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }',
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+      void main() {
+        vec4 c = texture2D( tDiffuse, vUv ); float l = dot( c.rgb, vec3( 0.299, 0.587, 0.114 ) );
+        vec3 g = mix( c.rgb, c.rgb * vec3( 0.93, 0.9, 1.08 ), ( 1.0 - smoothstep( 0.0, 0.5, l ) ) * 0.7 );
+        g = mix( g, g * vec3( 1.05, 1.01, 0.94 ), smoothstep( 0.3, 1.0, l ) * 0.5 );
+        g = mix( vec3( dot( g, vec3( 0.299, 0.587, 0.114 ) ) ), g, 1.1 );
+        gl_FragColor = vec4( g, c.a );
+      }`,
+  }));
+  COMPOSER.addPass(new OutputPass());
+}
+function sizeComposer() {
+  if (!COMPOSER) return;
+  COMPOSER.setPixelRatio(renderer.getPixelRatio()); COMPOSER.setSize(innerWidth, innerHeight);
+  TILT[0].uniforms.h.value = 0.9 / innerWidth; TILT[1].uniforms.v.value = 0.9 / innerHeight;   // 很輕：名牌和小字還要看得清楚
+}
+sizeComposer();
 
 /* =====================================================================
  * 7. 貼圖（全部用 Canvas 即時畫出來，不需要額外圖檔）
@@ -9821,8 +9895,12 @@ $('homeGo').innerHTML = `<optgroup label="開始體驗">
     <option value="play">🎮 下場走走：選一座島自己逛、撿寶物</option>
     <option value="chest">🎒 看我的寶箱</option>
   </optgroup>
-  <optgroup label="飛過去看看">${HOME_PLACES.map((p, i) => `<option value="p${i}">📍 ${p[0]}</option>`).join('')}</optgroup>`;
+  <optgroup label="飛過去看看">${HOME_PLACES.map((p, i) => `<option value="p${i}">📍 ${p[0]}</option>`).join('')}</optgroup>
+  <optgroup label="畫風"><option value="style">${STYLE.cute ? '🏭 換回原本的畫風' : '🧁 換成童話版畫風（可愛版）'}</option></optgroup>`;
+$('btnStyle').textContent = STYLE.cute ? '🏭 原本畫風' : '🧁 童話版';
+$('btnStyle').onclick = switchStyle;
 function homeGo(v) {
+  if (v === 'style') { switchStyle(); return; }   // v26：換畫風
   if (v === 'jobs') { openJobs(); return; }   // v25：職業圖鑑
   if (v === 'life') startLife(0, true);
   else if (v === 'tour' || v === 'day' || v === 'customs' || ISLE_TOURS[v]) setMode(v);
@@ -10045,6 +10123,7 @@ $('ferryHint').onclick = e => {                 // 搭渡輪：從一個渡輪�
 })();
 window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
+  sizeComposer();                                // 童話版的後製畫面也跟著換大小（v26）
   fitView();
   if (!isMobile()) document.body.classList.remove('drawer-open');
 });
@@ -10533,6 +10612,7 @@ function updateEnvironment(time) {
   WORLD.ripple.material.opacity = 0.32 * (1 - 0.6 * lamp);
   renderer.toneMappingExposure = L(a.exp, b.exp);
   scene.environmentIntensity = L(a.env, b.env);
+  if (STYLE.cute) cuteEnv(lamp, time);
   // 背景小動畫：波紋飄移、風機轉動、小船繞島、浮標搖晃
   WORLD.ripple.material.map.offset.set(time * 0.004, time * 0.0025);
   for (const h of WORLD.blades) h.rotation.z = time * 1.2;
@@ -10542,7 +10622,76 @@ function updateEnvironment(time) {
   WORLD.buoys.forEach((bu, k) => { bu.rotation.z = 0.08 * Math.sin(time * 1.3 + k); bu.position.y = SEA_Y + 0.08 * Math.sin(time * 1.1 + k * 2); });
 }
 const _bA = {}, _bB = {};
+// ---- 童話版（v26）：天空、海、補光、風 ----
+const CUTE_TOP = new THREE.Color('#BCE3FF'), CUTE_HOR = new THREE.Color('#FFE4EF'), CUTE_SEA = new THREE.Color().setRGB(1.0, 1.16, 1.2), CUTE_WIND = { value: 0 };
+function cuteEnv(lamp, time) {
+  const k = 0.85 * (1 - lamp), u = WORLD.sky.material.uniforms;   // 白天換成粉彩天空；傍晚、晚上慢慢回到原本的夜色
+  u.top.value.lerp(CUTE_TOP, k); u.hor.value.lerp(CUTE_HOR, k); scene.fog.color.copy(u.hor.value);
+  WORLD.seaMat.color.multiply(CUTE_SEA);         // 海亮一點、偏藍綠
+  gfxAmb.intensity *= 0.22; hemi.intensity *= 0.85;   // 卡通光影的背光面已經有亮度，補光少一點，三階明暗才看得出來
+  CUTE_WIND.value = time;
+}
+function cuteGeo() {                             // 棉花糖樹冠：5 顆圓球疊在一起（外圍大約是半徑 1，和原本的低多邊形樹冠一樣大）
+  return mergeGeometries([[0, 0.12, 0, 0.78], [0.46, -0.12, 0.18, 0.56], [-0.42, -0.08, 0.24, 0.56], [0.08, -0.1, -0.46, 0.56], [0.12, 0.52, 0.04, 0.5]]
+    .map(([x, y, z, r]) => new THREE.SphereGeometry(r, 14, 10).translate(x, y, z)));
+}
+function cuteWorld() {                           // 載入完成後跑一次：草地鮮綠、樹冠換成棉花糖＋櫻花、樹冠隨風搖
+  const puff = cuteGeo(), seen = new Set(), hsl = {}, c = new THREE.Color();
+  const isGreen = col => { col.getHSL(hsl); return hsl.h > 0.17 && hsl.h < 0.45 && hsl.s > 0.1 && hsl.l > 0.12 && hsl.l < 0.72; };
+  const vivid = col => { col.getHSL(hsl); col.setHSL(hsl.h, Math.min(0.78, hsl.s * 1.7 + 0.12), Math.min(0.7, hsl.l * 1.12)); };
+  const grassTex = makeTex(128, 128, g => {      // 草地：第 1 版試做頁的綠＋亮塊、小草、三葉草、小花
+    const R = rng(7), dot = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    g.fillStyle = '#7CC35A'; g.fillRect(0, 0, 128, 128);
+    for (let k = 0; k < 10; k++) { g.fillStyle = '#86CC61'; g.beginPath(); g.ellipse(10 + R() * 108, 10 + R() * 108, 8 + R() * 10, 5 + R() * 6, 0, 0, 7); g.fill(); }
+    g.strokeStyle = '#5FA845'; g.lineWidth = 2; g.lineCap = 'round';
+    for (let k = 0; k < 14; k++) { const x = 8 + R() * 112, y = 10 + R() * 110; g.beginPath(); g.moveTo(x - 3, y - 5); g.lineTo(x, y); g.lineTo(x + 3, y - 5); g.stroke(); }
+    for (let k = 0; k < 7; k++) { const x = 10 + R() * 108, y = 10 + R() * 108, col = ['#FFFFFF', '#FFB3CF', '#FFE27A', '#D9C2FF'][k % 4];
+      for (let q = 0; q < 5; q++) { const a = q / 5 * Math.PI * 2; dot(x + Math.cos(a) * 3, y + Math.sin(a) * 3, 2.3, col); } dot(x, y, 1.8, '#FFC94A'); }
+  });
+  grassTex.wrapS = grassTex.wrapT = THREE.RepeatWrapping; grassTex.repeat.set(0.5, 0.5);
+  const isleTex = grassTex.clone(); isleTex.repeat.set(0.3, 0.3);   // 島面：同一張草地貼圖，鋪大一點（約 3 公尺一格）
+  const sway = m => {                            // 樹冠隨風搖：越上面搖越多（樹幹不動）；每棵樹用自己的位置錯開節奏
+    m.onBeforeCompile = sh => {
+      sh.uniforms.uWind = CUTE_WIND;
+      sh.vertexShader = 'uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+#ifdef USE_INSTANCING
+  vec3 wp = instanceMatrix[ 3 ].xyz;
+#else
+  vec3 wp = modelMatrix[ 3 ].xyz;
+#endif
+  float sw = clamp( position.y * 0.6 + 0.45, 0.0, 1.0 );
+  transformed.x += sin( uWind * 1.5 + wp.x * 0.4 + wp.z * 0.3 ) * 0.06 * sw;
+  transformed.z += cos( uWind * 1.2 + wp.x * 0.3 - wp.z * 0.5 ) * 0.04 * sw;`);
+    };
+    m.customProgramCacheKey = () => 'cuteSway';
+  };
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    if (o.geometry && o.geometry.type === 'ExtrudeGeometry' && mats[0].isMeshStandardMaterial && mats[0].color.getHex() === 0x91A77A && !seen.has(mats[0])) {
+      mats[0].map = grassTex; mats[0].color.set(0xFFFFFF); mats[0].needsUpdate = true; seen.add(mats[0]);   // 工廠旁的草地：鋪上有小花的草地貼圖
+    }
+    const ex = o.geometry && o.geometry.type === 'ExtrudeGeometry' && o.geometry.parameters.options;
+    if (ex && ex.depth === 1.5 && ex.bevelSize === 0.25 && Array.isArray(o.material) && !seen.has(mats[0])) {   // 每座島的島面（厚 1.5 公尺的那塊）：換成鋪滿小花的草地，側面換成暖橘色的土
+      mats[0].map = isleTex; mats[0].color.set(0xFFFFFF); mats[0].needsUpdate = true; mats[1].color.set(0xD99A62); seen.add(mats[0]); seen.add(mats[1]);
+    }
+    if (ex && ex.depth === 1.4 && Array.isArray(o.material) && !seen.has(mats[0])) { mats[0].color.set(0xF2D9A8); mats[1].color.set(0xE0BD84); seen.add(mats[0]); seen.add(mats[1]); }   // 島外圍一圈的濕岸：換成淺淺的沙灘
+    const crown = o.geometry && o.geometry.type === 'IcosahedronGeometry' && o.geometry.parameters.detail === 0 && (o.instanceColor || isGreen(mats[0].color));
+    for (const m of mats) if (m.isMeshStandardMaterial && !seen.has(m)) { seen.add(m); if (isGreen(m.color)) vivid(m.color); if (crown) { m.flatShading = false; sway(m); m.needsUpdate = true; } }
+    if (!crown) return;
+    o.geometry = puff;
+    if (o.isInstancedMesh && o.instanceColor) {  // 一部分的樹換成粉紅色的櫻花樹（工廠的樹冠一棵樹有兩團，用樹的編號挑）
+      for (let i = 0; i < o.count; i++) {
+        o.getColorAt(i, c);
+        if (Math.floor(i / 2) % 4 === 1) c.setHSL(0.94, 0.62, 0.8); else vivid(c);
+        o.setColorAt(i, c);
+      }
+      o.instanceColor.needsUpdate = true;
+    }
+  });
+}
 WORLD.boatRoute = makeRoute([[-356, -15], [-336, -60], [-262, -72], [-162, -76], [-110, -74], [-60, -66], [-10, -90], [40, -101], [92, -100], [140, -66], [146, -2], [132, 46], [96, 62], [60, 84], [0, 90], [-50, 90], [-70, 86], [-100, 80], [-122, 81], [-170, 80], [-266, 80], [-346, 46]].map(([x, z]) => ({ x, z })));   // 小船的航線：繞過五座島、遠方小島，也避開貨船的環狀航線
+if (STYLE.cute) cuteWorld();                    // 童話版：草地、樹冠可愛化（v26）
 let last = performance.now(), firstFrame = true;
 renderer.setAnimationLoop(now => {
   const rdt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -10590,7 +10739,7 @@ renderer.setAnimationLoop(now => {
   updateLife(rdt, now / 1000);
   updateDialog(rdt);
   updateUI(rdt);
-  renderer.render(scene, camera);
+  if (COMPOSER) COMPOSER.render(rdt); else renderer.render(scene, camera);   // 童話版走後製（v26）
 
   if (firstFrame) {
     firstFrame = false; window.__simReady = true;
