@@ -425,6 +425,12 @@
   .home-row{display:flex;gap:8px}
   .home-row select{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:#FFFDFA;color:var(--text);cursor:pointer}
   .home-tip{display:none;margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .home-visits{margin:10px 0 0;font-size:13px;color:var(--muted)}   /* 👀 參觀人次（v27） */
+  .home-visits b{color:var(--coral-dark);font-size:14px}
+  #statsBody table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  #statsBody th,#statsBody td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-weight:600}
+  #statsBody td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+  #statsBody .bar{display:inline-block;height:10px;border-radius:5px;background:var(--coral);vertical-align:middle;margin-left:8px}
   #homeHint{position:fixed;left:12px;bottom:12px;z-index:5;align-items:center;gap:8px;padding:10px 16px;font-size:14px;font-weight:800;color:var(--text-2)}
   @media (max-width:820px),(max-height:520px){
     #homeCard{left:8px;right:8px;top:auto;bottom:8px;width:auto;padding:12px 14px}
@@ -717,6 +723,7 @@
   <button class="btn primary home-life" id="homeLife">▶ 2 分半看懂全貌（Yuno老師帶路）</button>
   <div class="home-row home-pick"><select id="homeGo" aria-label="選一種體驗或一個地方"></select><button class="btn primary" id="homeStart">出發</button></div>
   <p class="home-tip">👆 單指拖曳旋轉、雙指縮放；點機台或人物看說明</p>
+  <p class="home-visits" id="homeVisits" hidden>👀 已有 <b id="visitN">—</b> 人次來參觀</p>
 </section>
 <div id="homeHint" class="card">🖱️ 拖曳旋轉・滾輪縮放・點機台或人物看說明</div>
 <div id="dayBar" class="card">
@@ -788,6 +795,14 @@
     <div style="text-align:right;margin-top:14px"><button class="btn" id="isleClose">取消</button></div>
   </div>
 </div>
+<div id="statsModal" class="modal hidden">
+  <div class="card">
+    <h2>👀 參觀統計</h2>
+    <p style="margin-top:6px;color:var(--muted)">只記次數，不記名字、帳號或網路位址。同一台裝置 30 分鐘內重新整理只算一次；開發時在自己電腦上測試不會算進去。</p>
+    <div id="statsBody">讀取中⋯</div>
+    <div style="text-align:right;margin-top:14px"><button class="btn" id="statsClose">關閉</button></div>
+  </div>
+</div>
 <div id="placeModal" class="modal hidden">
   <div class="card">
     <h2>🏝️ 要去哪裡看？</h2>
@@ -804,6 +819,7 @@
       <li><b>🔄 一台筆電的一生（主線導覽）</b>：第一次來，先看這個！Yuno老師帶你 14 步、大約 2 分半繞完所有島：研發 → 模具 → 工廠 → 報關 → 海外市場 → 住宅小鎮 → 退貨搭船回台灣 → 退貨整新 → 回到研發、模具改善。按首頁的「▶ 2 分半看懂全貌」，或點全景上島的號碼就能開始；可以自動播放，每一步都有按鈕去那座島的詳細導覽。</li>
       <li><b>🎥 錄影模式、🔗 分享這一步</b>：想錄影片介紹這個模擬器？在主線導覽的說明卡按「🎥 錄影模式」：上面的按鈕、名單、說明卡都會藏起來，只留 3D 畫面、Yuno老師、對話泡泡和上方一條小字幕，並從這一步開始自動播放，播完會顯示網站網址；按 <kbd>Esc</kbd> 或點右上角（✕ 平常看不到，才不會被錄進影片）回到原來的畫面。也可以直接打開網址，後面加上 <code>#life=1&amp;auto&amp;rec</code>（從第 1 步開始錄）。按「🔗 分享這一步」會做出這一步的連結（例如 <code>#life=5</code> 就是第 5 步），能用系統分享的裝置（例如手機）會跳出分享選單，不行的話就複製到剪貼簿，貼到 LINE、FB 就好。</li>
       <li><b>🧁 童話版畫風</b>：想要可愛一點的畫面？按左上角的「🧁 童話版」，或在首頁選單最下面選「換成童話版畫風」：陽光改成卡通的三階明暗（暗的那面偏紫、亮的那面偏暖）、粉彩天空、亮一點的海、棉花糖一樣的樹和櫻花樹、樹冠會隨風輕輕搖，畫面最上和最下微微模糊（像在看桌上的小模型）。所有功能（導覽、人員一日、闖關、寶箱）都一樣能用。選擇會記在這台裝置，按「🏭 原本畫風」就換回來；網址加 <code>?style=cute</code> 也能直接打開童話版。</li>
+      <li><b>👀 參觀人次</b>：首頁小卡最下面會顯示累計的參觀人次（只記次數，不記名字、帳號或網路位址；同一台裝置 30 分鐘內只算一次）。網址後面加 <code>#stats</code> 可以看統計：手機和電腦各多少、從哪個入口進來、最近 14 天每天幾人次。</li>
       <li><b>🗺️ 首頁／全景</b>：一打開是乾淨的園區全景，七個地方都看得到；彩色箭頭是一台筆電走的路線，點島上的號碼跳到主線導覽那一步。在下拉選單選一種體驗或一個地方，按「出發」；隨時按上方的「🗺️ 全景」回到這裡。上方的按鈕分成三組：怎麼看（導覽、參觀、人員一日、闖關）｜去哪裡（全景和六座島；螢幕不夠寬時收在「🏝️ 去哪座島」裡）｜寶箱和說明。</li>
       <li><b>🎬 導覽模式</b>：鏡頭自動跟著「示範機」（頭上有黃色箭頭）走完工廠全程，右邊的卡片會解說每一站。</li>
       <li><b>🧭 自由參觀</b>：滑鼠<b>左鍵拖曳</b>旋轉、<b>右鍵拖曳</b>平移、<b>滾輪</b>縮放（手機：<b>單指拖曳</b>旋轉、<b>雙指</b>縮放與平移）；<b>點任一台機器或島上的設備、建築</b>就會飛過去並顯示說明；清單上方有工廠、報關、NPI、模具、海外、退貨、小鎮七個分頁。</li>
@@ -8397,8 +8413,10 @@ function buildYuno() {
   const P = window.VC_CHARS && window.VC_CHARS.yuno; if (!P) return null;
   const L = new THREE.TextureLoader(), mk = u => { const t = L.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   YUNO.pack = { w: P.w, h: P.h, thumb: P.thumb, stand: P.stand.map(mk), wave: P.wave.map(mk), emotes: Object.fromEntries(Object.entries(P.emotes).map(([k, e]) => [k, { ...e, tex: null }])), mk };
-  const grp = new THREE.Group(), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: YUNO.pack.stand[0], transparent: true, alphaTest: 0.08 }));
+  const grp = new THREE.Group(), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: YUNO.pack.stand[0], transparent: true, alphaTest: 0.08, depthTest: false }));
   sp.center.set(0.5, 0.008);                   // 以腳底為基準點
+  sp.renderOrder = 20;                         // v27：她是講解員，永遠畫在最上面（看板面向鏡頭、往後傾，常插進旁邊的牆或機台，被切掉半身）
+  for (const e of Object.values(YUNO.pack.emotes)) e.tex = mk(e.url);   // v27：表情圖先載好，第一次換表情時才不會空白一下（她整個消失）
   grp.add(sp);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false,
     map: makeTex(64, 64, g => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(40,30,20,.42)'); gr.addColorStop(1, 'rgba(40,30,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }) }));
@@ -9993,7 +10011,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); setPaused(!state.paused); }
   else if (e.code === 'ArrowRight') stepStation(1);
   else if (e.code === 'ArrowLeft') stepStation(-1);
-  else if (e.code === 'Escape') for (const id of ['helpModal', 'isleModal', 'placeModal']) $(id).classList.add('hidden');
+  else if (e.code === 'Escape') for (const id of ['helpModal', 'isleModal', 'placeModal', 'statsModal']) $(id).classList.add('hidden');
 });
 window.addEventListener('keyup', e => PLAYER.keys.delete(e.code));
 window.addEventListener('blur', () => PLAYER.keys.clear());   // 切換視窗時放開所有按鍵，避免玩家一直往前走
@@ -10529,6 +10547,7 @@ fitView();
 //   &pause            開啟時先暫停
 //   #quest            新人闖關；#customs=3 報關島第 3 步；#npi=6 NPI 島第 6 步；#chest 打開寶箱
 //   #life=1&auto      主線導覽「一台筆電的一生」第 1 步，自動播放（v24）；網址加 ?gfx=safe 強制相容模式
+//   #stats            參觀統計（v27）；?style=cute 童話版畫風（v26）
 const HASH = new URLSearchParams(location.hash.slice(1));
 setMode(HASH.has('station') ? 'tour' : 'home');   // 一打開是乾淨的首頁；#station 才直接進導覽
 if (HASH.has('day')) {
@@ -10692,6 +10711,60 @@ function cuteWorld() {                           // 載入完成後跑一次：�
 }
 WORLD.boatRoute = makeRoute([[-356, -15], [-336, -60], [-262, -72], [-162, -76], [-110, -74], [-60, -66], [-10, -90], [40, -101], [92, -100], [140, -66], [146, -2], [132, 46], [96, 62], [60, 84], [0, 90], [-50, 90], [-70, 86], [-100, 80], [-122, 81], [-170, 80], [-266, 80], [-346, 46]].map(([x, z]) => ({ x, z })));   // 小船的航線：繞過五座島、遠方小島，也避開貨船的環狀航線
 if (STYLE.cute) cuteWorld();                    // 童話版：草地、樹冠可愛化（v26）
+// ---- 👀 參觀人次（v27）：用免費的計數服務 Tallyflare（https://tally.yuki.sh，跑在 Cloudflare 上，不用註冊）----
+//   POST 一次＝記一次參觀；GET 只讀不記。服務那邊只存網路位址的雜湊值（用來估「不同的人」），不存原始位址；這裡也不送任何個人資料。
+//   計數器：visits（總人次）、day-YYYY-MM-DD（台灣時間每天）、device-phone／device-pc、entry-○○（從哪個入口進來）、style-cute（用童話版）
+//   只有線上版（github.io）才記；本機測試、自動測試的瀏覽器不記（?count=test 改用測試用的計數器）。同一台裝置 30 分鐘內只記一次。
+//   網址加 #stats 打開統計。服務連不上時，首頁就不顯示人次，模擬器照常使用。換服務時只要改 VISIT.base。
+const VISIT = (() => {
+  const live = /github\.io$/.test(location.hostname) && !navigator.webdriver;
+  const test = new URLSearchParams(location.search).get('count') === 'test';
+  // start：第 27 版上線之前已經有的人次（使用者提供 252），顯示的總人次＝之前的 252＋計數服務記到的
+  return { on: live || test, start: 252, base: `https://tally.yuki.sh/counters/${test ? 'nb-laptop-sim-test' : 'yunotang-laptop-factory-sim'}/` };
+})();
+const twDay = (d = new Date()) => d.toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });   // 台灣日期 YYYY-MM-DD
+function visitEntry() {                          // 這次是從哪個入口進來的（看網址 # 後面）
+  if (HASH.has('rec')) return 'rec';
+  if (HASH.has('life')) return 'life';
+  if (HASH.has('quest')) return 'quest';
+  if (HASH.has('chest')) return 'chest';
+  if (HASH.has('jobs')) return 'jobs';
+  if (HASH.has('customs') || Object.keys(ISLE_TOURS).some(k => k !== 'life' && HASH.has(k))) return 'isle';
+  return [...HASH.keys()].some(k => k !== 'stats') ? 'other' : 'home';
+}
+async function countVisit() {
+  if (!VISIT.on) return;
+  let fresh = true;
+  try { fresh = Date.now() - (+localStorage.getItem('nbVisitT') || 0) > 30 * 60 * 1000; if (fresh) localStorage.setItem('nbVisitT', String(Date.now())); } catch { /* 存不了：每次都算 */ }
+  try {
+    const r = await fetch(VISIT.base + 'visits?padding=0', { method: fresh ? 'POST' : 'GET' });
+    if (r.ok) { const j = await r.json(); $('visitN').textContent = (VISIT.start + j.visit).toLocaleString('zh-TW'); $('homeVisits').hidden = false; }
+  } catch { /* 計數服務連不上：不顯示人次 */ }
+  if (fresh) for (const n of ['day-' + twDay(), isMobile() ? 'device-phone' : 'device-pc', 'entry-' + visitEntry(), ...(STYLE.cute ? ['style-cute'] : [])])
+    fetch(VISIT.base + n + '?padding=0', { method: 'POST', keepalive: true }).catch(() => {});
+}
+const VISIT_ROWS = [['entry-home', '從首頁進來'], ['entry-life', '主線導覽的分享連結（#life）'], ['entry-rec', '錄影模式的連結（#rec）'], ['entry-quest', '新人闖關的連結（#quest）'],
+  ['entry-isle', '各島導覽的連結'], ['entry-jobs', '職業圖鑑的連結（#jobs）'], ['entry-chest', '寶箱的連結（#chest）'], ['entry-other', '其他連結']];
+async function openStats() {                     // #stats：參觀統計（讀的時候只用 GET，不會多算）
+  $('statsModal').classList.remove('hidden'); $('statsBody').textContent = '讀取中⋯';
+  const get = async n => { try { const r = await fetch(VISIT.base + n + '?padding=0'); return r.ok ? await r.json() : { visit: 0, visitor: 0 }; } catch { return null; } };
+  const days = Array.from({ length: 14 }, (_, k) => twDay(new Date(Date.now() - k * 86400000)));
+  const names = ['visits', 'device-phone', 'device-pc', 'style-cute', ...VISIT_ROWS.map(r => r[0]), ...days.map(d => 'day-' + d)];
+  const res = await Promise.all(names.map(get)), V = Object.fromEntries(names.map((n, k) => [n, res[k]]));
+  if (!V.visits) { $('statsBody').textContent = '計數服務現在連不上，等一下再試。'; return; }
+  const num = x => (x ? x.visit : 0).toLocaleString('zh-TW'), row = (t, n) => `<tr><th>${t}</th><td class="n">${num(V[n])}</td></tr>`;
+  const maxDay = Math.max(1, ...days.map(d => V['day-' + d]?.visit || 0));
+  $('statsBody').innerHTML = `<table><tr><th>總人次（含之前的 ${VISIT.start} 人次）</th><td class="n">${(VISIT.start + V.visits.visit).toLocaleString('zh-TW')}</td></tr>
+      <tr><th>不同的人（用網路位址估計）</th><td class="n">${(V.visits.visitor || 0).toLocaleString('zh-TW')}</td></tr>
+      ${row('📱 手機', 'device-phone')}${row('💻 電腦', 'device-pc')}${row('🧁 用童話版', 'style-cute')}</table>
+    <h3 style="margin:14px 0 2px;font-size:15px">從哪裡進來</h3><table>${VISIT_ROWS.map(([n, t]) => row(t, n)).join('')}</table>
+    <h3 style="margin:14px 0 2px;font-size:15px">最近 14 天（台灣時間）</h3><table>${days.map(d => { const v = V['day-' + d]?.visit || 0;
+      return `<tr><th>${d.slice(5).replace('-', '/')}</th><td class="n">${v}<span class="bar" style="width:${Math.round(v / maxDay * 120)}px"></span></td></tr>`; }).join('')}</table>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px">總人次從之前的 ${VISIT.start} 人次往上加；其他數字是第 27 版上線之後才開始記的。「不同的人」用網路位址估計：同一個 Wi-Fi 的人會算成同一位。</p>`;
+}
+$('statsClose').onclick = () => $('statsModal').classList.add('hidden');
+$('statsModal').onclick = e => { if (e.target.id === 'statsModal') $('statsModal').classList.add('hidden'); };
+if (HASH.has('stats')) openStats();
 let last = performance.now(), firstFrame = true;
 renderer.setAnimationLoop(now => {
   const rdt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -10749,6 +10822,7 @@ renderer.setAnimationLoop(now => {
     if (PENDING_TALK && PEOPLE_BY_ID[PENDING_TALK]) openTalk(PENDING_TALK);
     else setTimeout(() => { if (state.mode === 'tour' && getHeroPos(heroPos)) flyTo(heroPos.clone().add(sOff(tourOff())), heroPos.clone(), 2.6); }, 500);
     fitView();                                  // 介面都畫好之後，再算一次畫面中心
+    setTimeout(countVisit, 1200);               // 👀 參觀人次（v27）：畫面出來之後才記，不拖慢載入
   }
 });
 </script>
